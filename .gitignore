@@ -1,0 +1,33 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build output
+.next/
+dist/
+build/
+*.egg-info/
+
+# Claude Code — sessions and screenshots are local only
+.claude/sessions/
+.claude/screenshots/
+
+# macOS
+**/.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Worktree artifacts
+*.orig
+.worktree-*

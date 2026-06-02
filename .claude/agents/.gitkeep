@@ -1,0 +1,4 @@
+# Agents live at user level: ~/.claude/agents/
+# They load automatically in every project.
+# To override an agent for this specific project only,
+# place a file with the same name here — it takes priority.
