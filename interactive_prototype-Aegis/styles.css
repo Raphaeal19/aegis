@@ -1,0 +1,305 @@
+/* ============================================================
+   Aegis — warm, calm, trustworthy design system
+   Tokens are driven by CSS custom properties set on .app-root
+   so the Tweaks panel can change them live.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EBE6DC;
+  background-image: radial-gradient(120% 80% at 50% -10%, #F2EDE3 0%, #E6E0D4 60%, #DED7C9 100%);
+  min-height: 100%;
+  font-family: var(--font, "Hanken Grotesk", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* page stage centers the phone */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ---- the screen surface inside the device ---- */
+.app-root {
+  /* color tokens (overridden by Tweaks) */
+  --accent: #2E7D71;
+  --accent-soft: #E6F0ED;
+  --bg: #F7F2E9;
+  --surface: #FFFFFF;
+  --surface-2: #FBF7EF;
+  --ink: #2B2720;
+  --ink-2: #6E665A;
+  --ink-3: #9A9183;
+  --hairline: rgba(43, 39, 32, 0.09);
+  --hairline-2: rgba(43, 39, 32, 0.06);
+  --attention: #C28A2C;       /* warm ochre — a gentle 'heads up', never alarm-red */
+  --attention-soft: #FBF0DC;
+  --shadow-card: 0 1px 2px rgba(54,42,20,.04), 0 10px 30px rgba(54,42,20,.06);
+  --shadow-sheet: 0 -2px 12px rgba(54,42,20,.06), 0 -20px 60px rgba(54,42,20,.16);
+
+  /* type scale (multiplied by --scale in JS) */
+  --t-display: 33px;
+  --t-title: 26px;
+  --t-headline: 21px;
+  --t-body: 18px;
+  --t-sub: 16px;
+  --t-small: 14px;
+  --t-button: 18px;
+  --radius: 22px;
+
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* scrollable content region clears the dynamic island and home indicator */
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.screen::-webkit-scrollbar { width: 0; height: 0; }
+
+.pad-top { padding-top: 64px; }       /* clear island/status */
+.pad-bottom { padding-bottom: 40px; } /* clear home indicator */
+
+/* ---- typography helpers ---- */
+.display {
+  font-size: var(--t-display);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.title {
+  font-size: var(--t-title);
+  line-height: 1.18;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.headline {
+  font-size: var(--t-headline);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.body {
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-weight: 450;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.body.ink { color: var(--ink); }
+.sub {
+  font-size: var(--t-sub);
+  line-height: 1.45;
+  font-weight: 450;
+  color: var(--ink-2);
+}
+.small {
+  font-size: var(--t-small);
+  line-height: 1.4;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.eyebrow {
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---- buttons (large tap targets) ---- */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  min-height: 58px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: var(--t-button);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform .12s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease;
+  user-select: none;
+}
+.btn:active { transform: scale(0.985); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(54,42,20,.10), 0 8px 20px color-mix(in oklab, var(--accent) 28%, transparent);
+}
+.btn-primary:active { filter: brightness(.96); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  min-height: 48px;
+  font-weight: 650;
+}
+
+/* ---- cards ---- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---- channel / list rows ---- */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.row + .row { border-top: 1px solid var(--hairline-2); }
+
+.tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tile svg { width: 24px; height: 24px; }
+
+/* ---- iOS-style toggle ---- */
+.switch {
+  width: 52px;
+  height: 31px;
+  border-radius: 999px;
+  background: rgba(120,110,95,.28);
+  position: relative;
+  flex-shrink: 0;
+  transition: background .22s ease;
+  cursor: pointer;
+}
+.switch.on { background: var(--accent); }
+.switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.18);
+  transition: transform .22s cubic-bezier(.4,.9,.3,1.2);
+}
+.switch.on .knob { transform: translateX(21px); }
+
+/* progress dots */
+.dots { display: flex; gap: 7px; justify-content: center; align-items: center; }
+.dot {
+  width: 7px; height: 7px; border-radius: 999px;
+  background: var(--hairline); transition: all .25s ease;
+}
+.dot.active { width: 22px; background: var(--accent); }
+
+/* brand emblem */
+.emblem {
+  position: relative;
+  width: 96px; height: 96px;
+  display: flex; align-items: center; justify-content: center;
+}
+.emblem .halo {
+  position: absolute; inset: 0;
+  border-radius: 30px;
+  background: var(--accent-soft);
+}
+.emblem .halo.r2 { inset: -18px; border-radius: 40px; opacity: .45; }
+.emblem .halo.r3 { inset: -36px; border-radius: 52px; opacity: .22; }
+.emblem .mark {
+  position: relative; z-index: 1;
+  width: 96px; height: 96px; border-radius: 28px;
+  background: var(--accent);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--accent) 32%, transparent);
+}
+.emblem .mark svg { width: 46px; height: 46px; }
+
+/* fade / slide for screen transitions */
+/* entrance: slide only — base state is fully visible so content never
+   disappears if the animation clock is frozen (capture/export/offscreen) */
+@keyframes fadeUp {
+  from { transform: translateY(12px); }
+  to   { transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .42s cubic-bezier(.2,.7,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
+
+/* entrance kept visible even if the animation clock is frozen (capture/export):
+   the 'from' state is only a small offset, never fully hidden/off-screen */
+@keyframes sheetUp {
+  from { transform: translateY(26px); }
+  to   { transform: translateY(0); }
+}
+@keyframes scrim {
+  from { opacity: .55; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="sheetUp"], [style*="scrim"] { animation: none !important; }
+}
+
+/* bottom tab bar */
+.tabbar {
+  display: flex;
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-top: 1px solid var(--hairline-2);
+  padding: 10px 8px 30px;
+}
+.tab {
+  flex: 1;
+  background: none; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px; font-weight: 650; letter-spacing: .01em;
+  padding: 4px 0;
+}
+.tab svg { width: 26px; height: 26px; }
+.tab.active { color: var(--accent); }
+
+/* fixed bottom action region for onboarding */
+.actions {
+  padding: 16px 22px calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 10px;
+}

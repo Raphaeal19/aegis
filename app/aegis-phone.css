@@ -1,0 +1,79 @@
+/* Aegis phone design system — scoped under .aegis-phone-ui to avoid Tailwind conflicts */
+
+.aegis-phone-ui {
+  --accent: #2E7D71;
+  --accent-soft: #E6F0ED;
+  --bg: #F7F2E9;
+  --surface: #FFFFFF;
+  --surface-2: #FBF7EF;
+  --ink: #2B2720;
+  --ink-2: #6E665A;
+  --ink-3: #9A9183;
+  --hairline: rgba(43,39,32,0.09);
+  --hairline-2: rgba(43,39,32,0.06);
+  --attention: #C28A2C;
+  --attention-soft: #FBF0DC;
+  --shadow-card: 0 1px 2px rgba(54,42,20,.04), 0 10px 30px rgba(54,42,20,.06);
+  --shadow-sheet: 0 -2px 12px rgba(54,42,20,.06), 0 -20px 60px rgba(54,42,20,.16);
+  --t-display: 22px; --t-title: 18px; --t-headline: 14px;
+  --t-body: 13px; --t-sub: 12px; --t-small: 11px; --t-button: 13px;
+  --radius: 15px;
+  font-family: var(--font-hanken, "Hanken Grotesk", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.aegis-phone-ui .display { font-size: var(--t-display); line-height: 1.14; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.aegis-phone-ui .title { font-size: var(--t-title); line-height: 1.18; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; color: var(--ink); }
+.aegis-phone-ui .headline { font-size: var(--t-headline); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.aegis-phone-ui .body { font-size: var(--t-body); line-height: 1.5; font-weight: 450; color: var(--ink-2); text-wrap: pretty; }
+.aegis-phone-ui .body.ink { color: var(--ink); }
+.aegis-phone-ui .sub { font-size: var(--t-sub); line-height: 1.45; font-weight: 450; color: var(--ink-2); }
+.aegis-phone-ui .small { font-size: var(--t-small); line-height: 1.4; color: var(--ink-3); font-weight: 500; }
+.aegis-phone-ui .eyebrow { font-size: var(--t-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.aegis-phone-ui .btn { appearance: none; border: none; cursor: pointer; width: 100%; min-height: 40px; border-radius: 12px; font-family: inherit; font-size: var(--t-button); font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: transform .12s ease, background .2s ease; user-select: none; }
+.aegis-phone-ui .btn:active { transform: scale(0.985); }
+.aegis-phone-ui .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(54,42,20,.10), 0 8px 20px color-mix(in oklab, var(--accent) 28%, transparent); }
+.aegis-phone-ui .btn-ghost { background: transparent; color: var(--accent); min-height: 34px; font-weight: 650; }
+.aegis-phone-ui .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.aegis-phone-ui .row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; text-align: left; width: 100%; background: transparent; border: none; font-family: inherit; cursor: pointer; }
+.aegis-phone-ui .row + .row { border-top: 1px solid var(--hairline-2); }
+.aegis-phone-ui .tile { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+.aegis-phone-ui .tile svg { width: 18px; height: 18px; }
+.aegis-phone-ui .switch { width: 52px; height: 31px; border-radius: 999px; background: rgba(120,110,95,.28); position: relative; flex-shrink: 0; transition: background .22s; }
+.aegis-phone-ui .switch.on { background: var(--accent); }
+.aegis-phone-ui .switch .knob { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 999px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.18); transition: transform .22s cubic-bezier(.4,.9,.3,1.2); }
+.aegis-phone-ui .switch.on .knob { transform: translateX(21px); }
+.aegis-phone-ui .emblem { position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; }
+.aegis-phone-ui .emblem .halo { position: absolute; inset: 0; border-radius: 30px; background: var(--accent-soft); }
+.aegis-phone-ui .emblem .halo.r2 { inset: -18px; border-radius: 40px; opacity: .45; }
+.aegis-phone-ui .emblem .mark { position: relative; z-index: 1; width: 96px; height: 96px; border-radius: 28px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px color-mix(in oklab, var(--accent) 32%, transparent); }
+.aegis-phone-ui .emblem .mark svg { width: 46px; height: 46px; }
+.aegis-phone-ui .tabbar { display: flex; background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-top: 1px solid var(--hairline-2); padding: 8px 6px 16px; }
+.aegis-phone-ui .tab { flex: 1; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-3); font-family: inherit; font-size: 10px; font-weight: 650; letter-spacing: .01em; padding: 4px 0; }
+.aegis-phone-ui .tab svg { width: 20px; height: 20px; }
+.aegis-phone-ui .tab.active { color: var(--accent); }
+.aegis-phone-ui .fade-up { animation: aegisFadeUp .42s cubic-bezier(.2,.7,.3,1) both; }
+
+@keyframes aegisFadeUp {
+  from { transform: translateY(12px); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes aegisSheetUp {
+  from { transform: translateY(26px); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes aegisScrim {
+  from { opacity: .55; }
+  to   { opacity: 1; }
+}
+
+@keyframes aegisPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.aegis-phone-ui .analyzing-dot {
+  animation: aegisPulse 1.5s infinite;
+}

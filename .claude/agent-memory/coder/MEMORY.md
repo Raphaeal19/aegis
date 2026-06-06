@@ -1,0 +1,1 @@
+- [Aegis scaffold complete](project_aegis_scaffold.md) — Next.js 16 on port 3001, all scenarios wired, API route built, set ANTHROPIC_API_KEY in .env.local
